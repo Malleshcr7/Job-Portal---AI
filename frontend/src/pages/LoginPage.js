@@ -3,7 +3,7 @@ import React from 'react';
 const LoginPage = () => {
   const handleLogin = () => {
     // Redirect to the backend's Google OAuth2 endpoint
-    window.location.href = '/oauth2/authorization/google';
+    window.location.href = 'http://localhost:8080/oauth2/authorization/google';
   };
 
   return (

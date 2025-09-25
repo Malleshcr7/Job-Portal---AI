@@ -2,6 +2,7 @@ package com.example.jobportal.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -26,6 +27,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
                                 .requestMatchers("/", "/login", "/error", "/oauth2/**").permitAll() // Permit access to public endpoints
+                                .requestMatchers(HttpMethod.GET, "/api/jobs", "/api/jobs/**").permitAll() // Allow public access to view jobs
                                 .anyRequest().authenticated() // Secure all other endpoints
                 )
                 .oauth2Login(oauth2Login ->
@@ -34,6 +36,7 @@ public class SecurityConfig {
                                         userInfoEndpoint
                                                 .userService(customOAuth2UserService)
                                 )
+                                .defaultSuccessUrl("http://localhost:3000", true)
                 );
 
         return http.build();
